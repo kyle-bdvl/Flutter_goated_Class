@@ -61,7 +61,6 @@ class _MoodSelectorState extends State<MoodSelector> {
           children: List.generate(_moods.length, (int index) {
             final MoodItem mood = _moods[index];
             final bool isSelected = _selectedIndex == index;
-
             return GestureDetector(
               onTap: () => {_selectMood(index)},
               child: ChoiceChip(
