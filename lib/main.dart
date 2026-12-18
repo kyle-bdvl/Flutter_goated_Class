@@ -53,11 +53,13 @@ class _TowaState extends State<Towa> {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: _themeMode,
-      home: HomePage(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
-        someBar: _bottomNavigationBar(),
-      ),
+      home: _selectedIndex == 0
+          ? HomePage(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onToggleTheme: _toggleTheme,
+              someBar: _bottomNavigationBar(),
+            )
+          : null,
     );
   }
 }
