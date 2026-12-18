@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sanjay_my_goat/components/block.dart';
 import 'package:sanjay_my_goat/screen/home.dart';
+import 'package:sanjay_my_goat/screen/setttings.dart';
 
 void main() {
   runApp(const Towa());
@@ -40,8 +41,8 @@ class _TowaState extends State<Towa> {
       currentIndex: _selectedIndex,
       onTap: _onNavigationTapped,
       items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home)),
-        BottomNavigationBarItem(icon: Icon(Icons.star)),
+        BottomNavigationBarItem(icon: Icon(Icons.home),label: "home"),
+        BottomNavigationBarItem(icon: Icon(Icons.star), label: "settings"),
       ],
     );
   }
@@ -59,7 +60,9 @@ class _TowaState extends State<Towa> {
               onToggleTheme: _toggleTheme,
               someBar: _bottomNavigationBar(),
             )
-          : null,
+          : SettingsScreen(
+              BottomNavigationBar: _bottomNavigationBar(),
+            ), // add another page,
     );
   }
 }
